@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin Login | Knowledge Hub{% endblock %}
+{% block admin_content %}
+<section class="admin-panel admin-login">
+    <h1>Admin Login</h1>
+    <p>Sign in to manage Knowledge Hub content.</p>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}">
+        <label for="username">Username</label>
+        <input id="username" name="username" required autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required autocomplete="current-password">
+        <button class="admin-button" type="submit">Sign in</button>
+    </form>
+</section>
+{% endblock %}

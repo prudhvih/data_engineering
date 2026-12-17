@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if subject else 'Add' }} Subject | Knowledge Hub{% endblock %}
+{% block admin_content %}
+<section class="admin-panel">
+    <h1>{{ 'Edit' if subject else 'Add' }} Subject</h1>
+    <form method="POST" class="admin-form">
+        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}">
+
+        <label for="subject_id">Subject ID</label>
+        <input id="subject_id" name="subject_id" required value="{{ subject.subject_id if subject else '' }}"
+            placeholder="e.g. 1">
+
+        <label for="subject_name">Subject name</label>
+        <input id="subject_name" name="subject_name" required value="{{ subject.subject_name if subject else '' }}"
+            placeholder="e.g. SQL">
+
+        <label for="slug">URL slug</label>
+        <input id="slug" name="slug" required value="{{ subject.slug if subject else '' }}" placeholder="e.g. sql">
+
+        <div class="admin-form-actions"><button class="admin-button" type="submit">Save Subject</button><a
+                class="admin-back" href="{{ url_for('admin.subjects') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

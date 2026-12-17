@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage Articles | Knowledge Hub{% endblock %}
+{% block admin_content %}
+<div class="admin-heading"><div><h1>Articles</h1><p>Manage the content displayed on topic pages.</p></div><a class="admin-button" href="{{ url_for('admin.article_new') }}">+ Add Article</a></div>
+<div class="admin-table-wrap"><table class="admin-table">
+<thead><tr><th>ID</th><th>Title</th><th>Topic</th><th>Actions</th></tr></thead>
+<tbody>
+{% for article in articles %}
+<tr><td>{{ article.article_id }}</td><td>{{ article.title }}</td><td>{{ article.topic.topic_name }}</td>
+<td class="admin-actions"><a href="{{ url_for('admin.article_edit', article_id=article.article_id) }}">Edit</a>
+<form method="POST" action="{{ url_for('admin.article_delete', article_id=article.article_id) }}" onsubmit="return confirm('Delete this article?')"><input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}"><button class="danger-link" type="submit">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="4">No articles found.</td></tr>{% endfor %}
+</tbody></table></div>
+<a class="admin-back" href="{{ url_for('admin.dashboard') }}">← Dashboard</a>
+{% endblock %}

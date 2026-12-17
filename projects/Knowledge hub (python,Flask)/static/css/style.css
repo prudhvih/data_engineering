@@ -1,0 +1,508 @@
+
+/* =================================
+   GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navbar {
+    background: #111c33;
+    padding: 16px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    padding: 7px 12px;
+    border-radius: 6px;
+}
+
+.nav-links a:hover {
+    color: white;
+    background: #334155;
+}
+
+/* =================================
+   HOME PAGE
+================================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.page-title {
+    font-size: 34px;
+    color: #f8fafc;
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.card h2 {
+    color: #c4b5fd;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   SUBJECT PAGE - 20:80 LAYOUT
+================================= */
+
+.subject-layout {
+    display: grid;
+
+    /* 20% Sidebar + 80% Content */
+    grid-template-columns: 20% 80%;
+
+    gap: 0;
+
+    width: 100%;
+    min-height: calc(100vh - 70px);
+}
+
+/* LEFT SIDEBAR */
+
+.subject-sidebar {
+    background: #172338;
+    border-right: 1px solid #334155;
+
+    padding: 25px 15px;
+
+    position: sticky;
+    top: 0;
+
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+.subject-sidebar h3 {
+    color: #a78bfa;
+    font-size: 18px;
+
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid #334155;
+}
+
+/* TOPIC LINKS */
+
+.sidebar-topic {
+    display: block;
+
+    padding: 10px 12px;
+    margin-bottom: 5px;
+
+    font-size: 14px;
+    color: #cbd5e1;
+
+    border-radius: 6px;
+
+    transition: 0.2s;
+}
+
+.sidebar-topic:hover {
+    background: #334155;
+    color: #c4b5fd;
+}
+
+.sidebar-topic.active {
+    background: #4c1d95;
+    color: white;
+
+    border-left: 3px solid #a78bfa;
+
+    
+}
+
+/* NESTED TOPICS */
+
+.nested-sidebar {
+    margin-left: 12px;
+    padding-left: 10px;
+
+    border-left: 1px solid #475569;
+}
+
+/* RIGHT CONTENT PANEL */
+
+.subject-content {
+    background: #0f172a;
+
+    padding: 40px;
+
+    min-width: 0;
+}
+
+.subject-content h1 {
+    font-size: 30px;
+    color: #c4b5fd;
+
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #334155;
+}
+
+/* =================================
+   ARTICLE LIST
+================================= */
+
+.article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.article-card {
+    background: #1e293b;
+
+    padding: 22px;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+/* .article-card:hover {
+    border-color: #8b5cf6;
+    transform: translateX(4px);
+} */
+
+.article-card h2 {
+    font-size: 18px;
+}
+
+.article-card a {
+    color: #cbd5e1;
+}
+
+.article-card a:hover {
+    color: #a78bfa;
+}
+
+.empty-message {
+    color: #94a3b8;
+    padding: 20px;
+}
+
+/* =================================
+   ARTICLE DETAIL PAGE
+================================= */
+
+.article-container {
+    max-width: 1000px;
+    margin: 40px auto;
+
+    padding: 40px;
+
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.article-container h1,
+.article-container h2,
+.article-container h3 {
+    color: #c4b5fd;
+    margin: 25px 0 15px;
+}
+
+.article-container p {
+    margin-bottom: 15px;
+}
+
+.article-container pre {
+    background: #0b1220;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.article-container code {
+    color: #86efac;
+    font-family: Consolas, monospace;
+}
+
+.article-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.article-container th,
+.article-container td {
+    padding: 10px;
+    border: 1px solid #475569;
+}
+
+/* =================================
+   BACK LINK
+================================= */
+
+.back-link {
+    display: inline-block;
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    color: #ddd6fe;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    border-top: 1px solid #334155;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+/* =================================
+   COLLAPSIBLE TOPIC TREE
+================================= */
+
+.topic-tree-item {
+    width: 100%;
+}
+
+.topic-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Topic name */
+.topic-row .sidebar-topic {
+    display: block;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin-bottom: 5px;
+    padding: 10px 45px 10px 12px;
+}
+
+/* Collapse arrow button */
+.topic-row .collapse-btn {
+    position: absolute;
+    right: 8px;
+    top: 0;
+    bottom: 5px;
+
+    width: 30px;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.collapse-btn:hover {
+    color: #c4b5fd;
+}
+
+.arrow {
+    font-size: 14px;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+/* Expanded arrow points upwards */
+.collapse-btn.expanded .arrow {
+    transform: rotate(180deg);
+}
+
+/* Nested topics */
+.nested-sidebar {
+    margin-left: 14px;
+    padding-left: 10px;
+    border-left: 1px solid #475569;
+}
+
+.collapse-placeholder {
+    width: 25px;
+    flex-shrink: 0;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .subject-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-sidebar {
+        position: static;
+        height: auto;
+        max-height: 300px;
+    }
+
+    .subject-content {
+        padding: 22px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+
+
+
+
+        /* ARTICLE CARD */
+
+    .article-card {
+        background: #1e293b;
+        padding: 22px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+    }
+
+    /* ARTICLE TITLE */
+
+    .article-card h2 {
+        color: #a78bfa;
+        margin-bottom: 18px;
+        font-size: 22px;
+    }
+
+    /* ARTICLE CONTENT */
+
+    .article-content {
+        color: #cbd5e1;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+
+    /* HEADINGS INSIDE ARTICLES */
+
+    .article-content h1,
+    .article-content h2,
+    .article-content h3 {
+        color: #e2e8f0;
+        margin-top: 22px;
+        margin-bottom: 12px;
+    }
+
+    /* CODE BLOCKS */
+
+    .article-content pre {
+        background: #0f172a;
+        padding: 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 15px 0;
+    }
+
+    .article-content code {
+        color: #c4b5fd;
+    }
+
+    /* TABLES */
+
+    .article-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+    }
+
+    .article-content th,
+    .article-content td {
+        border: 1px solid #475569;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .article-content th {
+        background: #334155;
+    }
+}
+
+
+
+
+

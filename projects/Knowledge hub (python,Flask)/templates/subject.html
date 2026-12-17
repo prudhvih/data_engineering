@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ subject.subject_name }} | Knowledge Hub
+{% endblock %}
+
+{% block content %}
+
+<div class="subject-layout">
+
+    <aside class="subject-sidebar">
+
+        <h3>{{ subject.subject_name }}</h3>
+
+        {% macro show_topics(topic_list) %}
+
+        {% for topic in topic_list %}
+
+        <div class="topic-tree-item">
+
+            <div class="topic-row">
+                <a href="{{ url_for(
+    'content.subject_page',
+    slug=subject.slug,
+    topic_id=topic.topic_id
+) }}" 
+class="sidebar-topic {% if selected_topic and selected_topic.topic_id == topic.topic_id %}active{% endif %}"
+onclick="toggleSelectedTopic(event, 'topic-{{ topic.topic_id }}', this)">
+
+                    {{ topic.topic_name }}
+
+                </a>
+
+                {% if topic.children %}
+                <button type="button" class="collapse-btn" onclick="toggleTopic('topic-{{ topic.topic_id }}', this)">
+                    <span class="arrow">▼</span>
+                </button>
+                {% endif %}
+            </div>
+
+            {% if topic.children %}
+
+            <div class="nested-sidebar" id="topic-{{ topic.topic_id }}" hidden>
+
+                {{ show_topics(topic.children) }}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% endmacro %}
+
+        {{ show_topics(topics) }}
+
+    </aside>
+
+<main class="subject-content">
+
+    {% if selected_topic %}
+
+        <h1>{{ selected_topic.topic_name }}</h1>
+
+        <div class="article-list">
+
+            {% for article in selected_topic.articles %}
+
+                <div class="article-card">
+
+                    <h2>{{ article.title }}</h2>
+
+                    <div class="article-content">
+
+                        {{ article.article_html }}
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No articles available for this topic yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <h1>{{ subject.subject_name }}</h1>
+
+        <p>Select a topic from the sidebar.</p>
+
+    {% endif %}
+
+</main>
+    <!-- <main class="subject-content">
+
+        {% if selected_topic %}
+
+        <h1>{{ selected_topic.topic_name }}</h1>
+
+        <div class="article-list">
+
+            {% for article in selected_topic.articles %}
+
+            <div class="article-card">
+
+                <h2>
+                    <a href="{{ url_for(
+                                'content.article_page',
+                                article_id=article.article_id
+                            ) }}">
+                        {{ article.title }}
+                    </a>
+                </h2>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-message">
+                No articles available for this topic yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <h1>{{ subject.subject_name }}</h1>
+
+        <p>Select a topic from the sidebar.</p>
+
+        {% endif %}
+
+    </main> -->
+
+</div>
+
+{% endblock %}

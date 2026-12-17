@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ topic.topic_name }} | Knowledge Hub{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <a href="{{ url_for('content.subject_page', slug=topic.subject.slug) }}"
+       class="back-link">
+        ← Back to {{ topic.subject.subject_name }}
+    </a>
+
+    <h1 class="page-title">{{ topic.topic_name }}</h1>
+
+    <p class="page-subtitle">Explore subtopics and articles.</p>
+
+    <div class="topic-list">
+
+        {% for child in topic.children %}
+        <div class="topic-item">
+            <a href="{{ url_for('content.topic_page', topic_id=child.topic_id) }}">
+                {{ child.topic_name }} →
+            </a>
+        </div>
+        {% endfor %}
+
+        {% for article in topic.articles %}
+        <div class="topic-item">
+            <a href="{{ url_for('content.article_page', article_id=article.article_id) }}">
+                📘 {{ article.title }} →
+            </a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

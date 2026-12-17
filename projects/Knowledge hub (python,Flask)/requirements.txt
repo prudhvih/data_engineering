@@ -1,0 +1,6 @@
+
+Flask
+Flask_SQLAlchemy
+psycopg[binary]
+python-dotenv
+Markdown

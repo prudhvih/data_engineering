@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Knowledge Hub{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="page-title">Welcome to Knowledge Hub</h1>
+
+    <p class="page-subtitle">
+        Explore technical concepts and improve your knowledge.
+    </p>
+
+    <div class="card-grid">
+
+        {% for subject in subjects %}
+        <a href="{{ url_for('content.subject_page', slug=subject.slug) }}"
+           class="card">
+
+            <h2>{{ subject.subject_name }}</h2>
+            <p>Explore {{ subject.subject_name }} concepts and topics.</p>
+
+        </a>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

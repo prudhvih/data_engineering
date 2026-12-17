@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} | Knowledge Hub{% endblock %}
+
+{% block content %}
+
+<div class="article-container">
+
+    <a href="{{ url_for('content.topic_page', topic_id=article.topic.topic_id) }}"
+       class="back-link">
+        ← Back to {{ article.topic.topic_name }}
+    </a>
+
+    <h1>{{ article.title }}</h1>
+
+    <div class="article-content">
+        {{ article_html }}
+    </div>
+
+</div>
+
+{% endblock %}

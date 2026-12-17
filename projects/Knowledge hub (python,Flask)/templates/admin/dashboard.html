@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin Dashboard | Knowledge Hub{% endblock %}
+{% block admin_content %}
+<div class="admin-heading">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage subjects, topics and learning articles.</p>
+    </div>
+</div>
+
+<div class="admin-stats">
+    <div class="admin-stat"><span>Subjects</span><strong>{{ subject_count }}</strong></div>
+    <div class="admin-stat"><span>Topics</span><strong>{{ topic_count }}</strong></div>
+    <div class="admin-stat"><span>Articles</span><strong>{{ article_count }}</strong></div>
+</div>
+
+<div class="admin-grid">
+    <a class="admin-card" href="{{ url_for('admin.subjects') }}"><h2>Subjects</h2><p>Create and maintain SQL, Python, PySpark and other subjects.</p><span>Manage subjects →</span></a>
+    <a class="admin-card" href="{{ url_for('admin.topics') }}"><h2>Topics</h2><p>Create parent topics and nested subtopics.</p><span>Manage topics →</span></a>
+    <a class="admin-card" href="{{ url_for('admin.articles') }}"><h2>Articles</h2><p>Write and update learning content using Markdown.</p><span>Manage articles →</span></a>
+</div>
+{% endblock %}

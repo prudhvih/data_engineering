@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if topic else 'Add' }} Topic | Knowledge Hub{% endblock %}
+{% block admin_content %}
+<section class="admin-panel">
+    <h1>{{ 'Edit' if topic else 'Add' }} Topic</h1>
+    <form method="POST" class="admin-form">
+        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}">
+
+        <label for="topic_id">Topic ID</label>
+        <input id="topic_id" name="topic_id" required value="{{ topics.topic_id if subject else '' }}"
+            placeholder="e.g. 1003">
+
+
+
+        <label for="subject_id">Subject</label>
+        <select id="subject_id" name="subject_id" required>
+            <option value="">Choose a subject</option>
+            {% for subject in subjects %}<option value="{{ subject.subject_id }}" {% if topic and
+                topic.subject_id==subject.subject_id %}selected{% endif %}>{{ subject.subject_name }}</option>{% endfor
+            %}
+        </select>
+
+        <label for="parent_topic_id">Parent topic (leave empty for a main topic)</label>
+        <select id="parent_topic_id" name="parent_topic_id">
+            <option value="">No parent / Main topic</option>
+            {% for parent in topics %}<option value="{{ parent.topic_id }}" {% if topic and
+                topic.parent_topic_id==parent.topic_id %}selected{% endif %}>{{ parent.topic_name }}</option>{% endfor
+            %}
+        </select>
+        <label for="topic_name">Topic name</label>
+        <input id="topic_name" name="topic_name" required value="{{ topic.topic_name if topic else '' }}"
+            placeholder="e.g. Joins">
+        <div class="admin-form-actions"><button class="admin-button" type="submit">Save Topic</button><a
+                class="admin-back" href="{{ url_for('admin.topics') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

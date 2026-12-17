@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if article else 'Add' }} Article | Knowledge Hub{% endblock %}
+{% block admin_content %}
+<section class="admin-panel admin-article-panel">
+    <h1>{{ 'Edit' if article else 'Add' }} Article</h1>
+    <form method="POST" class="admin-form">
+        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}">
+        <label for="topic_id">Topic</label>
+        <select id="topic_id" name="topic_id" required>
+            <option value="">Choose a topic</option>
+            {% for topic in topics %}<option value="{{ topic.topic_id }}" {% if article and
+                article.topic_id==topic.topic_id %}selected{% endif %}>{{ topic.subject.subject_name }} / {{
+                topic.topic_name }}</option>{% endfor %}
+        </select>
+
+        <label for="article_id">Article ID</label>
+        <input id="article_id" name="article_id" required value="{{ article.article_id if article else '' }}"
+            placeholder="e.g. ">
+
+        <label for="title">Article title</label>
+        <input id="title" name="title" required value="{{ article.title if article else '' }}"
+            placeholder="e.g.1003 topic ID can be article article ID">
+
+
+
+        <label for="content">Article content (Markdown supported)</label>
+        <textarea id="content" name="content" rows="18"
+            placeholder="# Heading&#10;&#10;Write your explanation here...">{{ article.content if article else '' }}</textarea>
+        <p class="admin-help">You can use Markdown: # headings, **bold**, lists, and fenced code blocks such as ```sql.
+        </p>
+        <div class="admin-form-actions"><button class="admin-button" type="submit">Save Article</button><a
+                class="admin-back" href="{{ url_for('admin.articles') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}
