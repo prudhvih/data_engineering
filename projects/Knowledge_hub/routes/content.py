@@ -19,7 +19,7 @@ def subject_page(slug):
     topics = Topic.query.filter_by(
         subject_id=subject.subject_id,
         parent_topic_id=None
-    ).all()
+    ).order_by(Topic.topic_id).all()
 
     topic_id = request.args.get('topic_id', type=int)
 
